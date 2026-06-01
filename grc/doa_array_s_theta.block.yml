@@ -1,0 +1,41 @@
+id: doa_array_s_theta
+label: s_theta
+category: '[doa_array]'
+
+templates:
+  imports: from gnuradio import doa_array
+  make: doa_array.s_theta(fs=${fs}, d0=${d0})
+
+#  Make one 'parameters' list entry for every parameter you want settable from the GUI.
+#     Keys include:
+#     * id (makes the value accessible as keyname, e.g. in the make entry)
+#     * label (label shown in the GUI)
+#     * dtype (e.g. int, float, complex, byte, short, xxx_vector, ...)
+#     * defaults
+
+parameters:
+  - id: fs
+    label: Sample Rate
+    dtype: float
+    default: 48000
+
+  - id: d0
+    label: Mic Spacing (m)
+    dtype: float
+    default: 0.05
+
+inputs:
+  - label: mic0
+    dtype: float
+  - label: mic1
+    dtype: float
+  - label: mic2
+    dtype: float
+  - label: mic3
+    dtype: float
+
+outputs:
+  - label: doa
+    dtype: message
+
+file_format: 1

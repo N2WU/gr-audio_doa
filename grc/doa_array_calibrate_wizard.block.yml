@@ -1,0 +1,41 @@
+id: doa_array_calibrate_wizard
+label: calibrate_wizard
+category: '[doa_array]'
+
+templates:
+  imports: from gnuradio import doa_array
+  make: doa_array.calibrate_wizard(fs=${fs}, N=${N}, filename=${filename})
+
+parameters:
+  - id: fs
+    label: Sample Rate
+    dtype: float
+    default: 48000
+
+  - id: N
+    label: Frames per step
+    dtype: int
+    default: 50
+
+  - id: filename
+    label: Output File
+    dtype: string
+    default: "/tmp/doa_calibration.json"
+
+inputs:
+  - label: mic0
+    dtype: float
+  - label: mic1
+    dtype: float
+  - label: mic2
+    dtype: float
+  - label: mic3
+    dtype: float
+
+  - label: trigger
+    domain: message
+    optional: 1
+
+outputs: []
+
+file_format: 1
